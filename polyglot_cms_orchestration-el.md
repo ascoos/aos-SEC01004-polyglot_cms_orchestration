@@ -1,5 +1,7 @@
 # Polyglot CMS Orchestration – WordPress, Joomla & Drupal Case Study
 
+> Case Study Code: ASCOOS-OS-CASESTUDY-SEC01004
+
 Αυτή η μελέτη περίπτωσης παρουσιάζει πώς το **Ascoos OS** ενοποιεί τρία διαφορετικά CMS — WordPress, Joomla και Drupal — σε ένα κοινό, πολυγλωσσικό runtime.  
 Κάθε CMS λειτουργεί ως **αυτόνομος διερμηνευτής**, του οποίου τα hooks, APIs και templates μεταφράζονται και εκτελούνται μέσω του Macro Engine.  
 Το αποτέλεσμα είναι μια πραγματική υλοποίηση **Web5 διαλειτουργικότητας**, όπου πολλαπλά CMS συνεργάζονται σαν ένα ενιαίο σύστημα.
@@ -143,7 +145,7 @@
 
 
 ## Προαπαιτούμενα
-1. PHP ≥ 8.2  
+1. PHP ≥ 8.3
 2. Εγκατεστημένο το **Ascoos OS** ή το [`AWES 26`](https://awes.ascoos.com)  
 3. Διαθέσιμα autoloaders για WordPress, Joomla και Drupal  
 4. Ενεργοποιημένες οι βιβλιοθήκες interpreters στο `$AOS_LIBS_PATH`

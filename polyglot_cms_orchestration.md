@@ -1,5 +1,7 @@
 # Polyglot CMS Orchestration – WordPress, Joomla & Drupal Case Study
 
+> Case Study Code: ASCOOS-OS-CASESTUDY-SEC01004
+
 This case study demonstrates how **Ascoos OS** unifies three different CMS platforms — WordPress, Joomla, and Drupal — into a single polyglot runtime.  
 Each CMS operates as an **independent interpreter**, whose hooks, APIs, and templates are translated and executed through the Macro Engine.  
 The result is a real-world implementation of **Web5 interoperability**, where multiple CMS systems collaborate as one cohesive environment.
@@ -144,7 +146,7 @@ This file includes:
 ---
 
 ## Requirements
-1. PHP ≥ 8.2  
+1. PHP ≥ 8.3
 2. Installed **Ascoos OS** or [`AWES 26`](https://awes.ascoos.com)  
 3. Autoloaders for WordPress, Joomla, and Drupal  
 4. Interpreter libraries enabled in `$AOS_LIBS_PATH`

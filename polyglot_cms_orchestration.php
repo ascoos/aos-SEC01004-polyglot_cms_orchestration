@@ -1,7 +1,7 @@
 <?php
 /**
  * @ASCOOS-NAME        : Ascoos OS
- * @ASCOOS-VERSION     : 26.0.0
+ * @ASCOOS-VERSION     : 1.0.0
  * @ASCOOS-SUPPORT     : support@ascoos.com
  * @ASCOOS-BUGS        : https://issues.ascoos.com
  * 
@@ -45,13 +45,15 @@ use ASCOOS\OS\Kernel\Arrays\Events\TEventHandler;
 
 try {
     // ------------------------------------------------------------
-    // 1. Initialize Macro & Event Engines
+    // 1. <English> Initialize Macro & Event Engines
+    //    <Greek> Αρχικοποίηση Μηχανών Μακροεντολών και Συμβάντων
     // ------------------------------------------------------------
     $macroEngine = new TMacroHandler();
     $eventEngine = new TEventHandler();
 
     // ------------------------------------------------------------
-    // 2. Initialize CMS Interpreters
+    // 2. <English> Initialize CMS Interpreters
+    //    <Greek> Αρχικοποίηση Διερμηνέων CMS
     // ------------------------------------------------------------
     $wp = new TWordpressInterpreterHandler(['cms' => ['cmsType' => 'wordpress']]);
     $wpTranslator = new TWordpressHookTranslatorHandler();
@@ -69,21 +71,24 @@ try {
     $drupalTpl = new TDrupalTemplateAdapterHandler();
 
     // ------------------------------------------------------------
-    // 3. Interpret Hooks from all CMS
+    // 3. <English> Interprets Hooks from all CMS
+    //    <Greek> Ερμηνεύει Hooks από όλα τα CMS
     // ------------------------------------------------------------
     $wpHook = $wp->interpretHooks("add_action('wp_head', 'my_custom_head', 10)");
     $joomlaHook = $joomla->interpretComponents("JComponentHelper::getComponent('com_content')");
     $drupalHook = $drupal->interpretHooks("function mymodule_menu() { return ['path' => 'example']; }");
 
     // ------------------------------------------------------------
-    // 4. Translate Hooks to Macro Containers
+    // 4. <English> Translates Hooks to Macro Containers
+    //    <Greek> Μετατρέπει τα Hooks σε Macro Containers
     // ------------------------------------------------------------
     $wpMacro = $wpTranslator->translate($wpHook, ['hook' => 'wp_head']);
     $joomlaMacro = $joomlaTranslator->translate($joomlaHook, ['component' => 'com_content']);
     $drupalMacro = $drupalTranslator->translate($drupalHook, ['hook' => 'menu']);
 
     // ------------------------------------------------------------
-    // 5. Register Conditional Macros
+    // 5. <English> Register Conditional Macros
+    //    <Greek> Καταχώριση Υποσυνθηκών Μακροεντολών
     // ------------------------------------------------------------
     $macroEngine->addConditionalMacro(
         $wpMacro->condition->condition,
@@ -101,14 +106,16 @@ try {
     );
 
     // ------------------------------------------------------------
-    // 6. Unified API Access
+    // 6. <English> Unified API Access
+    //    <Greek> Ενοποιημένη Πρόσβαση API
     // ------------------------------------------------------------
     $wpPost = $wpApi->bridge('get_post', [42]);
     $joomlaUser = $joomlaApi->bridge('JFactory::getUser', []);
     $drupalNode = $drupalApi->bridge('node_load', [123]);
 
     // ------------------------------------------------------------
-    // 7. Unified Template Adaptation
+    // 7. <English> Unified Template Adaptation
+    //    <Greek> Ενοποιημένη Προσαρμογή Προτύπου
     // ------------------------------------------------------------
     $wpTplCode = '<?php get_header(); ?> <h1><?php the_title(); ?></h1> <?php get_footer(); ?>';
     $joomlaTplCode = '<jdoc:include type="component" />';
@@ -119,12 +126,14 @@ try {
     $drupalUnified = $drupalTpl->adapt($drupalTplCode);
 
     // ------------------------------------------------------------
-    // 8. Execute All Conditional Macros
+    // 8. <English> Execute All Conditional Macros
+    //    <Greek> Εκτέλεση όλων των υπό όρους μακροεντολών
     // ------------------------------------------------------------
     $results = $macroEngine->runAllConditional();
 
     // ------------------------------------------------------------
-    // 9. Output Summary
+    // 9. <English> Output Summary
+    //    <Greek> Περίληψη Αποτελεσμάτων
     // ------------------------------------------------------------
     echo "=== Polyglot CMS Orchestration ===\n\n";
 
@@ -142,6 +151,17 @@ try {
     echo "WP: $wpUnified\n";
     echo "Joomla: $joomlaUnified\n";
     echo "Drupal: $drupalUnified\n";
+
+    // ------------------------------------------------------------
+    // 10. <English> Resources Release
+    //     <Greek> Απελευθέρωση πόρων
+    // ------------------------------------------------------------
+    $eventEngine->FreeObjects(
+        $wp, $wpTranslator, $wpApi, $wpTpl,
+        $joomla, $joomlaTranslator, $joomlaApi, $joomlaTpl,
+        $drupal, $drupalTranslator, $drupalApi, $drupalTpl,
+        $macroEngine, $eventEngine
+    );
 
 } catch (Exception $e) {
     echo "Error: {$e->getMessage()}\n";
